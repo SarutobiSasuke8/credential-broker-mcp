@@ -5,6 +5,11 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed
+
+- Update compatible development dependencies. Keep TypeScript at 5.9.3
+  and retain the existing ESLint recommended preset.
+
 ## 0.1.2 - 2026-11-09
 
 ### Security
