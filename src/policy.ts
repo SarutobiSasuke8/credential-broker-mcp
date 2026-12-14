@@ -126,7 +126,7 @@ function buildOperation(
   try {
     pathTemplate = parsePathTemplate(raw.path);
   } catch (error) {
-    throw new Error(`${where}: ${error instanceof Error ? error.message : String(error)}`);
+    throw new Error(`${where}: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
   }
   return {
     id: raw.id,
@@ -167,6 +167,7 @@ function buildGrant(
       throw new Error(
         `Agent '${agentId}', credential '${rawGrant.credential}', deny '${path}': ` +
           `${error instanceof Error ? error.message : String(error)}`,
+        { cause: error },
       );
     }
   });
