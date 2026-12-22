@@ -140,7 +140,7 @@ export function addCredentialToPolicy(existingText: string | null, input: NewCre
   try {
     parseBrokerPolicy(text);
   } catch (error) {
-    throw new Error(describePolicyError(error));
+    throw new Error(describePolicyError(error), { cause: error });
   }
   return text;
 }
@@ -203,7 +203,7 @@ export function addAgentToPolicy(existingText: string | null, input: NewAgentInp
   try {
     parseBrokerPolicy(text);
   } catch (error) {
-    throw new Error(describePolicyError(error));
+    throw new Error(describePolicyError(error), { cause: error });
   }
   return text;
 }

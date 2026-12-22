@@ -377,7 +377,7 @@ export async function scanForKeys(options: ScanOptions = defaultScanOptions()): 
       for (const [key, value] of Object.entries(server.env ?? {})) {
         if (typeof value === "string" && isSecretName(key)) add(key, value, { where: `${where} env`, path: shortPath(file), tag: scope || name });
       }
-      let host = "";
+      let host: string;
       try {
         host = server.url ? new URL(server.url).host : "";
       } catch {
